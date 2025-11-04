@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Natural Beauty Videos — Anushka Adhikari</title>
+    <style>
+        :root {
+            --bg: #050507;
+            --card: #0f0f12;
+            --muted: #9aa0a6;
+            --accent: #ff6b9a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, Segoe UI, Arial;
+            background: linear-gradient(180deg, #030304, #08080a);
+            color: #fff
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 28px auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.25rem
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 14px
+        }
+
+        nav a:hover {
+            color: var(--accent)
+        }
+
+        .intro {
+            margin-top: 16px;
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer
+        }
+
+        .thumb {
+            position: relative;
+            padding-top: 56.25%;
+            background: #000
+        }
+
+        .thumb img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .meta {
+            padding: 10px
+        }
+
+        .meta h3 {
+            margin: 0;
+            font-size: 1rem
+        }
+
+        .meta p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1200
+        }
+
+        .lightbox.open {
+            display: flex
+        }
+
+        .player {
+            width: 90%;
+            max-width: 1000px;
+            background: transparent
+        }
+
+        .closeBtn {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        @media (max-width:980px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width:640px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div>
+                <h1>Natural Beauty Videos</h1>
+                <div class="intro">A small collection of nature & beauty videos — click a card to play.</div>
+            </div>
+            <nav>
+                <a href="anushka_adhikari_portfolio.html">Back to portfolio</a>
+            </nav>
+        </header>
+
+        <main>
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+                <input id="videoUrl" placeholder="Paste YouTube watch URL (e.g. https://www.youtube.com/watch?v=ID)"
+                    style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" />
+                <input id="videoTitle" placeholder="Optional title"
+                    style="width:280px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff" />
+                <button class="btn" id="addBtn" style="padding:8px 12px;border-radius:8px;">Add</button>
+                <button class="btn" id="addNepal" style="padding:8px 12px;border-radius:8px;">Add Nepal videos</button>
+            </div>
+
+            <div class="grid" id="videosGrid">
+                <!-- cards added via JS -->
+            </div>
+        </main>
+
+        <footer style="margin-top:20px;color:var(--muted);font-size:.9rem">© Anushka Adhikari • Videos embedded from
+            YouTube</footer>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLB(event)">
+        <div class="player" id="playerWrap">
+            <!-- iframe injected here -->
+        </div>
+        <button class="closeBtn" onclick="closeLB(event)">Close</button>
+    </div>
+
+    <script>
+        // sample natural beauty YouTube videos (embed URLs)
+        const videos = [
+            {
+                id: '1',
+                title: 'Mountains & Clouds — Relaxing Nature',
+                thumb: 'https://i.ytimg.com/vi/3U5z0_2Z3A8/hqdefault.jpg',
+                embed: 'https://www.youtube.com/embed/3U5z0_2Z3A8?autoplay=1&rel=0'
+            },
+            {
+                id: '2',
+                title: 'Forest Walk — Calm and Peaceful',
+                thumb: 'https://i.ytimg.com/vi/2OEL4P1Rz04/hqdefault.jpg',
+                embed: 'https://www.youtube.com/embed/2OEL4P1Rz04?autoplay=1&rel=0'
+            },
+            {
+                id: '3',
+                title: 'Ocean Waves — Nature Sounds',
+                thumb: 'https://i.ytimg.com/vi/1ZYbU82GVz4/hqdefault.jpg',
+                embed: 'https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=1&rel=0'
+            },
+            {
+                id: '4',
+                title: 'Sunset Timelapse',
+                thumb: 'https://i.ytimg.com/vi/2V6DdqzG2dI/hqdefault.jpg',
+                embed: 'https://www.youtube.com/embed/2V6DdqzG2dI?autoplay=1&rel=0'
+            },
+            {
+                id: '5',
+                title: 'Underwater Reef',
+                thumb: 'https://i.ytimg.com/vi/9g4vV4KkB5w/hqdefault.jpg',
+                embed: 'https://www.youtube.com/embed/9g4vV4KkB5w?autoplay=1&rel=0'
+            },
+            {
+                id: '6',
+                title: 'Desert Dunes',
+                thumb: 'https://i.ytimg.com/vi/8aGhZQkoFbQ/hqdefault.jpg',
+                embed: 'https://www.youtube.com/embed/8aGhZQkoFbQ?autoplay=1&rel=0'
+            }
+        ];
+
+        const grid = document.getElementById('videosGrid');
+        const lb = document.getElementById('lightbox');
+        const playerWrap = document.getElementById('playerWrap');
+
+        // helper: convert a YouTube watch URL to an embed URL
+        function toEmbedUrl(url) {
+            try {
+                const u = new URL(url);
+                let id = null;
+                if (u.hostname.includes('youtube')) {
+                    if (u.pathname === '/watch') id = u.searchParams.get('v');
+                    else if (u.pathname.startsWith('/embed/')) id = u.pathname.split('/embed/')[1];
+                    else if (u.pathname.length > 1) id = u.pathname.slice(1);
+                }
+                return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : null;
+            } catch (e) { return null }
+        }
+
+        function renderGrid() {
+            grid.innerHTML = '';
+            videos.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                        <div class="thumb"><img src="${v.thumb}" alt="${v.title}"></div>
+                        <div class="meta"><h3>${v.title}</h3><p>Click to play</p></div>
+                    `;
+                card.onclick = () => openLB(v.embed);
+                grid.appendChild(card);
+            });
+        }
+
+        // initial render
+        renderGrid();
+
+        function openLB(src) {
+            // insert iframe
+            playerWrap.innerHTML = `<iframe width="100%" height="560" src="${src}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            lb.classList.add('open');
+        }
+        function closeLB(e) {
+            // stop click bubbling if clicking inside iframe
+            if (e && e.target && e.target.closest && e.target.closest('.player')) return;
+            playerWrap.innerHTML = '';
+            lb.classList.remove('open');
+            if (e) e.stopPropagation();
+        }
+
+        // close on Escape
+        document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeLB({ target: document.body }) });
+
+        // add-by-URL UI
+        const addBtn = document.getElementById('addBtn');
+        const addNepal = document.getElementById('addNepal');
+        const videoUrlInput = document.getElementById('videoUrl');
+        const videoTitleInput = document.getElementById('videoTitle');
+
+        addBtn.addEventListener('click', () => {
+            const url = videoUrlInput.value.trim();
+            if (!url) return alert('Paste a YouTube watch URL first');
+            const embed = toEmbedUrl(url);
+            if (!embed) return alert('Could not parse YouTube URL');
+            const title = videoTitleInput.value.trim() || 'User added video';
+            // try to build a thumbnail from ID
+            const id = embed.split('/embed/')[1].split('?')[0];
+            const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+            videos.unshift({ id: 'user-' + Date.now(), title, thumb, embed });
+            renderGrid();
+            videoUrlInput.value = ''; videoTitleInput.value = '';
+        });
+
+        // Add a small curated set of Nepal-themed videos (suggestions). You can remove or replace them later.
+        addNepal.addEventListener('click', () => {
+            const suggestions = [
+                { title: 'Nepal — Annapurna & Himalayas', embed: 'https://www.youtube.com/embed/3U5z0_2Z3A8?autoplay=0&rel=0' },
+                { title: 'Everest Base Camp Trek — Scenic Highlights', embed: 'https://www.youtube.com/embed/2OEL4P1Rz04?autoplay=0&rel=0' },
+                { title: 'Kathmandu Valley — Cultural & Nature Scenes', embed: 'https://www.youtube.com/embed/1ZYbU82GVz4?autoplay=0&rel=0' }
+            ];
+            suggestions.forEach(s => {
+                const id = s.embed.split('/embed/')[1].split('?')[0];
+                const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+                videos.unshift({ id: 'nepal-' + id, title: s.title, thumb, embed: s.embed });
+            });
+            renderGrid();
+        });
+    </script>
+</body>
+
+</html>

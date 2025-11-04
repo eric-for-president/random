@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candy Crush Lite</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <h1>Candy Crush Lite</h1>
+    <div id="score">Score: 0</div>
+    <div id="game-board"></div>
+    <script>
+        const boardSize = 8;
+        const candyColors = ['#ff6384', '#36a2eb', '#ffce56', '#4bc0c0', '#9966ff', '#ff9f40'];
+        let board = [];
+        let score = 0;
+        let selected = null;
+
+        function createBoard() {
+            board = [];
+            for (let r = 0; r < boardSize; r++) {
+                let row = [];
+                for (let c = 0; c < boardSize; c++) {
+                    row.push(randomCandy());
+                }
+                board.push(row);
+            }
+        }
+
+        function randomCandy() {
+            return candyColors[Math.floor(Math.random() * candyColors.length)];
+        }
+
+        function drawBoard() {
+            const gameBoard = document.getElementById('game-board');
+            gameBoard.innerHTML = '';
+            for (let r = 0; r < boardSize; r++) {
+                for (let c = 0; c < boardSize; c++) {
+                    const candy = document.createElement('div');
+                    candy.className = 'candy';
+                    candy.style.background = board[r][c];
+                    candy.dataset.row = r;
+                    candy.dataset.col = c;
+                    if (selected && selected.row === r && selected.col === c) {
+                        candy.classList.add('selected');
+                    }
+                    candy.onclick = () => selectCandy(r, c);
+                    gameBoard.appendChild(candy);
+                }
+            }
+        }
+
+        function selectCandy(row, col) {
+            if (!selected) {
+                selected = { row, col };
+                drawBoard();
+                return;
+            }
+            // Only allow swap with adjacent
+            if (isAdjacent(selected, { row, col })) {
+                swapCandies(selected, { row, col });
+                if (checkMatches()) {
+                    score += clearMatches();
+                    dropCandies();
+                    refillBoard();
+                }
+                selected = null;
+                drawBoard();
+                document.getElementById('score').textContent = `Score: ${score}`;
+            } else {
+                selected = { row, col };
+                drawBoard();
+            }
+        }
+
+        function isAdjacent(a, b) {
+            return (Math.abs(a.row - b.row) + Math.abs(a.col - b.col)) === 1;
+        }
+
+        function swapCandies(a, b) {
+            const temp = board[a.row][a.col];
+            board[a.row][a.col] = board[b.row][b.col];
+            board[b.row][b.col] = temp;
+        }
+
+        function checkMatches() {
+            // Returns true if there are matches
+            for (let r = 0; r < boardSize; r++) {
+                for (let c = 0; c < boardSize - 2; c++) {
+                    if (board[r][c] && board[r][c] === board[r][c + 1] && board[r][c] === board[r][c + 2]) {
+                        return true;
+                    }
+                }
+            }
+            for (let c = 0; c < boardSize; c++) {
+                for (let r = 0; r < boardSize - 2; r++) {
+                    if (board[r][c] && board[r][c] === board[r + 1][c] && board[r][c] === board[r + 2][c]) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function clearMatches() {
+            let cleared = 0;
+            // Horizontal
+            for (let r = 0; r < boardSize; r++) {
+                for (let c = 0; c < boardSize - 2; c++) {
+                    if (board[r][c] && board[r][c] === board[r][c + 1] && board[r][c] === board[r][c + 2]) {
+                        board[r][c] = null;
+                        board[r][c + 1] = null;
+                        board[r][c + 2] = null;
+                        cleared += 3;
+                    }
+                }
+            }
+            // Vertical
+            for (let c = 0; c < boardSize; c++) {
+                for (let r = 0; r < boardSize - 2; r++) {
+                    if (board[r][c] && board[r][c] === board[r + 1][c] && board[r][c] === board[r + 2][c]) {
+                        board[r][c] = null;
+                        board[r + 1][c] = null;
+                        board[r + 2][c] = null;
+                        cleared += 3;
+                    }
+                }
+            }
+            return cleared;
+        }
+
+        function dropCandies() {
+            for (let c = 0; c < boardSize; c++) {
+                for (let r = boardSize - 1; r >= 0; r--) {
+                    if (!board[r][c]) {
+                        for (let k = r - 1; k >= 0; k--) {
+                            if (board[k][c]) {
+                                board[r][c] = board[k][c];
+                                board[k][c] = null;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        function refillBoard() {
+            for (let r = 0; r < boardSize; r++) {
+                for (let c = 0; c < boardSize; c++) {
+                    if (!board[r][c]) {
+                        board[r][c] = randomCandy();
+                    }
+                }
+            }
+        }
+
+        function gameLoop() {
+            let matched = checkMatches();
+            while (matched) {
+                score += clearMatches();
+                dropCandies();
+                refillBoard();
+                matched = checkMatches();
+            }
+            drawBoard();
+            document.getElementById('score').textContent = `Score: ${score}`;
+        }
+
+        createBoard();
+        gameLoop();
+    </script>
+</body>
+
+</html>

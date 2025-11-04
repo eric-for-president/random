@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Anushka Adhikari — Portfolio</title>
+    <meta name="description" content="Anushka Adhikari — Photos and projects portfolio." />
+    <style>
+        :root {
+            --bg: #0b0b0d;
+            --card: #0f0f12;
+            --muted: #9aa0a6;
+            --accent: #ff4081;
+            --glass: rgba(255, 255, 255, 0.03);
+            --gap: 18px;
+            --max-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, Segoe UI, system-ui, Arial;
+            color: #e6edf3;
+            background: linear-gradient(180deg, #050507 0%, #0b0b0d 100%)
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 28px auto;
+            padding: 24px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .brand {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex: 0 0 68px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .6);
+            border: 1px solid rgba(255, 255, 255, 0.04)
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .title {
+            line-height: 1
+        }
+
+        .title h1 {
+            font-size: 1.25rem;
+            margin: 0;
+            color: #fff
+        }
+
+        .title p {
+            margin: 2px 0 0;
+            font-size: .9rem;
+            color: var(--muted)
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 18px
+        }
+
+        nav a:hover {
+            color: var(--accent)
+        }
+
+        .hero {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 28px
+        }
+
+        .hero .intro {
+            flex: 1
+        }
+
+        .intro h2 {
+            color: #fff;
+            margin: 0 0 6px;
+            font-size: 1.6rem
+        }
+
+        .intro p {
+            color: var(--muted);
+            margin: 0 0 14px
+        }
+
+        .cta {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #1f1f23, #26262a);
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+            margin-top: 22px
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)
+        }
+
+        .gallery h3 {
+            margin: 0 0 12px;
+            color: #fff
+        }
+
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        .photo {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .3s
+        }
+
+        .photo:hover img {
+            transform: scale(1.06)
+        }
+
+        /* Projects */
+        .side {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)
+        }
+
+        .side h3 {
+            margin: 0 0 12px;
+            color: #fff
+        }
+
+        .projects {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .project {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 8px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .proj-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex: 0 0 64px
+        }
+
+        .proj-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .proj-info h4 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            color: #fff
+        }
+
+        .proj-info p {
+            margin: 0;
+            font-size: .85rem;
+            color: var(--muted)
+        }
+
+        .proj-actions {
+            margin-left: auto
+        }
+
+        .btn {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #131313;
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: .85rem
+        }
+
+        footer {
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: .85rem;
+            text-align: center
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 2, 2, 0.7);
+            z-index: 1200
+        }
+
+        .lightbox.open {
+            display: flex
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 10px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8)
+        }
+
+        /* responsive */
+        @media (max-width:980px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .photos {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .side {
+                order: 2
+            }
+        }
+
+        @media (max-width:640px) {
+            .photos {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .avatar {
+                display: none
+            }
+
+            .title h1 {
+                font-size: 1rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="avatar">
+                    <!-- Random profile image from Unsplash -->
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6fdbb5d1f5d1f0c821b8b181d0b2b3b8"
+                        alt="Anushka's avatar" />
+                </div>
+                <div class="title">
+                    <h1>Anushka Adhikari</h1>
+                    <p>Photographer • Frontend Developer • Creative Projects</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#photos">Photos</a>
+                <a href="#projects">Projects</a>
+                <a href="natural_beauty_videos.html">Videos</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="intro">
+                <h2>Hi, I'm Anushka — I make beautiful photos and clean web apps.</h2>
+                <p>Here are some of my favorite shots and projects. Click any photo to enlarge. The site uses a
+                    dark/black theme to make images pop.</p>
+                <a class="cta" href="#projects">See projects</a>
+            </div>
+            <div style="width:260px;display:flex;flex-direction:column;gap:10px">
+                <div class="side" style="padding:12px;">
+                    <h3>Contact</h3>
+                    <p style="color:var(--muted);margin:6px 0 12px">Email: <a
+                            style="color:var(--accent);text-decoration:none"
+                            href="mailto:anushka@example.com">anushka@example.com</a></p>
+                    <p style="color:var(--muted);font-size:.9rem;margin:0">Follow</p>
+                    <div style="display:flex;gap:8px;margin-top:8px">
+                        <a class="btn" href="#">Instagram</a>
+                        <a class="btn" href="#">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid">
+            <div class="gallery" id="photos">
+                <h3>Photos</h3>
+                <div class="photos" id="photosGrid">
+                    <!-- photos inserted by JS -->
+                </div>
+            </div>
+
+            <aside class="side" id="projects">
+                <h3>Projects</h3>
+                <div class="projects">
+                    <div class="project">
+                        <div class="proj-thumb"><img
+                                src="https://images.unsplash.com/photo-1533662990205-1a9ff3d4c9fc?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b8322d5b7b5ef7d4c2f1b993a6d3c71"
+                                alt="project-1"></div>
+                        <div class="proj-info">
+                            <h4>Photos Gallery</h4>
+                            <p>Responsive gallery built with vanilla JS.</p>
+                        </div>
+                        <div class="proj-actions"><a class="btn" href="#">View</a></div>
+                    </div>
+
+                    <div class="project">
+                        <div class="proj-thumb"><img
+                                src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=24b2a0a9e1d1b7d6c3ae1f3f2c0b1b6f"
+                                alt="project-2"></div>
+                        <div class="proj-info">
+                            <h4>Portfolio Site</h4>
+                            <p>Personal site with projects and contact.</p>
+                        </div>
+                        <div class="proj-actions"><a class="btn" href="#">Live</a></div>
+                    </div>
+
+                    <div class="project">
+                        <div class="proj-thumb"><img
+                                src="https://images.unsplash.com/photo-1534081333815-ae5019106622?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a5f6c2b5c9a3d1c1f7b6a247c2b3d7a"
+                                alt="project-3"></div>
+                        <div class="proj-info">
+                            <h4>Interactive Demo</h4>
+                            <p>Micro interactions and canvas effects.</p>
+                        </div>
+                        <div class="proj-actions"><a class="btn" href="#">Explore</a></div>
+                    </div>
+                </div>
+
+                <div style="margin-top:14px;color:var(--muted);font-size:.9rem">
+                    <strong>Location:</strong> Kathmandu, Nepal
+                </div>
+            </aside>
+        </div>
+
+        <footer id="contact">
+            <p>© <strong>Anushka Adhikari</strong> — Built with HTML, CSS & JS • Images from Unsplash</p>
+        </footer>
+    </div>
+
+    <!-- lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="enlarged photo" />
+    </div>
+
+    <script>
+        // Array of image URLs (Unsplash) - random but stable queries
+        const photos = [
+            'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1519741497856-1f3023ae9d55?q=80&w=1200&auto=format&fit=crop'
+        ];
+
+        const grid = document.getElementById('photosGrid');
+        photos.forEach((src, i) => {
+            const div = document.createElement('div');
+            div.className = 'photo';
+            div.innerHTML = `<img loading=lazy src="${src}" alt="photo-${i + 1}" />`;
+            div.onclick = (e) => openLightbox(src);
+            grid.appendChild(div);
+        });
+
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            img.src = src;
+            lb.classList.add('open');
+        }
+        function closeLightbox(e) {
+            // close when clicked outside image
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            lb.classList.remove('open');
+            // small delay to clear src (optional)
+            setTimeout(() => img.src = '', 300);
+        }
+
+        // Keyboard close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+
+</html>
